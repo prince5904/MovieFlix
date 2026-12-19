@@ -25,10 +25,12 @@ function App() {
   const { User, setUser } = useContext(AuthContext);
   useEffect(() => {
     const auth = getAuth();
-    onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       console.log(user);
     });
+
+    return () => unsubscribe();
   }, []);
 
   return (
